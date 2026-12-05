@@ -87,7 +87,7 @@ def index():
         if option == "admin":
             return redirect(url_for("admin_login"))
         flash("Please choose an option from the menu.", "error")
-    return render_template("index.html")
+    return render_template("index.html", chart=build_chart(all_reservations()))
 
 
 @app.route("/reserve", methods=["GET", "POST"])

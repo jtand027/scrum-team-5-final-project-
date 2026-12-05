@@ -1,0 +1,110 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #fafafa;
+  color: #222;
+}
+
+nav {
+  background: #2c3e50;
+  padding: 12px 24px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-right: 24px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 24px;
+  text-align: center;
+}
+
+.page-title {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  margin-top: 0;
+  color: #555;
+}
+
+.menu {
+  margin: 24px 0 40px;
+}
+
+.button {
+  display: inline-block;
+  background: #2c3e50;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  margin: 0 8px;
+}
+
+.button:hover {
+  background: #1f2d3a;
+}
+
+/* Seating chart */
+.chart-title {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.chart-key {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-top: 0;
+}
+
+.chart {
+  display: inline-block;
+  background: #d9d9d9;
+  border-radius: 12px;
+  padding: 16px 28px;
+  font-family: "Courier New", monospace;
+  font-size: 1.1rem;
+  text-align: left;
+}
+
+.chart-row {
+  margin: 4px 0;
+}
+button.button {
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.flashes {
+  margin-bottom: 16px;
+}
+
+.flash {
+  padding: 10px 16px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.flash.error {
+  background: #fde8e8;
+  color: #9b1c1c;
+}
+
+.flash.success {
+  background: #e3f6e8;
+  color: #1e6b34;
+}

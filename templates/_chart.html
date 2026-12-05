@@ -1,0 +1,7 @@
+<h1 class="chart-title">Seating Chart</h1>
+<p class="chart-key">X = Reserved Seat : O = Unreserved Seat</p>
+<div class="chart">
+  {% for row in chart %}
+    <div class="chart-row">[ {% for seat in row %}'{{ 'X' if seat else 'O' }}'{% if not loop.last %}, {% endif %}{% endfor %} ]</div>
+  {% endfor %}
+</div>
