@@ -1,0 +1,10 @@
+services:
+  reservation-app:
+    build: .
+    container_name: reservation-app
+    ports:
+      - "5002:5002"
+    volumes:
+      - ./data:/app/data
+    environment:
+      DB_PATH: /app/data/reservations.db
