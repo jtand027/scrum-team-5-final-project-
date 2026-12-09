@@ -1,0 +1,66 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+  <h1 class="page-title">Administrator Dashboard</h1>
+  <p class="subtitle">Manage bus reservations and view sales.</p>
+
+  <div class="admin-summary">
+    <h2>Total Sales</h2>
+    <p class="sales-total">${{ "%.2f"|format(total) }}</p>
+    <p>Reservations: {{ reservations|length }} / 48</p>
+  </div>
+
+  <h2 class="chart-title">Seating Chart</h2>
+  {% include "_chart.html" %}
+
+  <h2>Reservation List</h2>
+
+  {% if reservations %}
+    <div class="table-container">
+      <table class="reservation-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Passenger</th>
+            <th>Seat</th>
+            <th>e-Ticket Number</th>
+            <th>Price</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for reservation in reservations %}
+            <tr>
+              <td>{{ reservation.id }}</td>
+              <td>{{ reservation.passenger_name }}</td>
+              <td>
+                Row {{ reservation.seat_row + 1 }},
+                Column {{ reservation.seat_column + 1 }}
+              </td>
+              <td>{{ reservation.code }}</td>
+              <td>
+                ${{ costs[reservation.seat_row][reservation.seat_column] }}
+              </td>
+              <td>
+                <form method="post"
+                      action="{{ url_for('delete_reservation', reservation_id=reservation.id) }}">
+                  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                  <button class="delete-button" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No reservations have been made.</p>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('logout') }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <button class="button" type="submit">Log Out</button>
+  </form>
+{% endblock %}

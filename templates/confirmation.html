@@ -1,0 +1,24 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+  <h1 class="page-title">Reservation Confirmed!</h1>
+  <p class="subtitle">Your bus seat has been successfully reserved.</p>
+
+  <div class="confirmation-details">
+    <h2>Reservation Details</h2>
+
+    <p><strong>Passenger:</strong> {{ r.name }}</p>
+    <p><strong>Seat Row:</strong> {{ r.row }}</p>
+    <p><strong>Seat Column:</strong> {{ r.col }}</p>
+    <p><strong>Ticket Price:</strong> ${{ r.price }}</p>
+    <p><strong>e-Ticket Number:</strong> {{ r.code }}</p>
+  </div>
+
+  <p>
+    <a class="button" href="{{ url_for('index') }}">Back to Main Menu</a>
+  </p>
+
+  <h2>Updated Seating Chart</h2>
+  {% include "_chart.html" %}
+{% endblock %}

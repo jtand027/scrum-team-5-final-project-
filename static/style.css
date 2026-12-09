@@ -108,3 +108,108 @@ button.button {
   background: #e3f6e8;
   color: #1e6b34;
 }
+
+/* Reservation form */
+.reservation-form {
+  max-width: 400px;
+  margin: 24px auto 40px;
+  text-align: left;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.reservation-form .button {
+  width: 100%;
+  margin: 8px 0;
+}
+
+/* Reservation confirmation */
+.confirmation-details {
+  max-width: 400px;
+  margin: 24px auto;
+  padding: 20px;
+  background: #e3f6e8;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.confirmation-details h2 {
+  text-align: center;
+  margin-top: 0;
+}
+
+/* Administrator dashboard */
+.admin-summary {
+  background: #e8edf2;
+  padding: 16px;
+  margin: 24px auto;
+  border-radius: 8px;
+}
+
+.admin-summary h2 {
+  margin-top: 0;
+}
+
+.sales-total {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin: 24px 0;
+}
+
+.reservation-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.reservation-table th,
+.reservation-table td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+.reservation-table th {
+  background: #2c3e50;
+  color: white;
+}
+
+.reservation-table tr:nth-child(even) {
+  background: #f0f0f0;
+}
+
+.delete-button {
+  background: #a83232;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background: #812525;
+}

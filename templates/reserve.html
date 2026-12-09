@@ -1,0 +1,70 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+  <h1 class="page-title">Reserve a Seat</h1>
+  <p class="subtitle">Enter your information and select your seat.</p>
+
+  <form method="post" class="reservation-form">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+
+    <div class="form-group">
+      <label for="first_name">First Name:</label>
+      <input
+        type="text"
+        id="first_name"
+        name="first_name"
+        maxlength="50"
+        value="{{ form.get('first_name', '') }}"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="last_name">Last Name:</label>
+      <input
+        type="text"
+        id="last_name"
+        name="last_name"
+        maxlength="50"
+        value="{{ form.get('last_name', '') }}"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="seat_row">Seat Row (1–12):</label>
+      <select id="seat_row" name="seat_row" required>
+        <option value="">Select a row</option>
+        {% for row in range(1, 13) %}
+          <option value="{{ row }}"
+            {% if form.get('seat_row') == row|string %}selected{% endif %}>
+            Row {{ row }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="seat_column">Seat Column (1–4):</label>
+      <select id="seat_column" name="seat_column" required>
+        <option value="">Select a column</option>
+        {% for col in range(1, 5) %}
+          <option value="{{ col }}"
+            {% if form.get('seat_column') == col|string %}selected{% endif %}>
+            Column {{ col }}
+            — ${{ costs[0][col - 1] }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button class="button" type="submit">Complete Reservation</button>
+  </form>
+
+  {% include "_chart.html" %}
+
+  <p>
+    <a class="button" href="{{ url_for('index') }}">Back to Main Menu</a>
+  </p>
+{% endblock %}
